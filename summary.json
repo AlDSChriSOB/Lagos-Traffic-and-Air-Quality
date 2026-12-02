@@ -1,0 +1,16 @@
+{
+  "window": [
+    "2024-07-23",
+    "2024-08-20"
+  ],
+  "available_daily_files": 29,
+  "valid_days": 27,
+  "hourly_readings_all_days": 672,
+  "paired_days": 27,
+  "matched_morning_minus_midday_ugm3": 2.39,
+  "iid_bootstrap_descriptive_2_5_97_5": [
+    1.52,
+    3.38
+  ],
+  "traffic_covariates_available": false
+}

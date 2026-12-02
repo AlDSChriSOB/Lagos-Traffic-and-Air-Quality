@@ -1,2 +1,6 @@
-# Lagos-Traffic-and-Air-Quality
-Measured historical PM2.5 patterns and limits on traffic attribution.
+# Lagos historical PM2.5 profile
+Run `python run.py` (Python 3.10+, standard library) to regenerate the dashboard and hourly CSV. `python run.py --refresh` replays the exact previously retrieved files from OpenAQ, enforcing source SHA-256 equality. To rebuild from archived local `location-404479-YYYYMMDD.csv.gz` objects run `python run.py --refresh /path/to/archive-directory`. The [OpenAQ AWS archive](https://docs.openaq.org/aws/about) supplies [AirNow Lagos station 404479](https://explore.openaq.org/locations/404479), labelled US Public Domain. The normalised snapshot excludes exact coordinates. Historical dates are 23 July–20 August 2024; calendar days without files or with <18 hours are not imputed. It is a coverage-limited sample, not necessarily all archived days.
+
+Checks enforce unique date-hour keys, units, positive-or-zero finite measurements, sensor identity, local time, and minimum coverage. Daily matching compares 07:00, 08:00, 09:00 to 12:00, 13:00, 14:00; bootstrap is an optional descriptive IID-day sensitivity calculation and does not account for temporal dependence or selective retrieval.
+
+**Scope:** Actual air quality measurements are analysed. IQAir and traffic feeds were not joined. A commuting effect is not estimable here: matched traffic, weather, site histories and a defensible design would be needed. No health or route advice.
